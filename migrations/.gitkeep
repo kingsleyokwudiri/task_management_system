@@ -1,0 +1,2 @@
+# Tracks migrations created with `npx sequelize-cli migration:generate`.
+# Delete this file once the first migration exists.

@@ -1,0 +1,6 @@
+module.exports = {
+  config: "./config/config.js",
+  models: "./models",
+  migrations: "./migrations",
+  seeders: "./seeders",
+};
