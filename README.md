@@ -13,6 +13,18 @@ npm run dev
 
 The server syncs the `Users` and `tasks` tables on boot (`sequelize.sync({ alter: true })`).
 
+## Project structure
+
+```
+index.js            # app setup, middleware, mounts the routers
+routes/             # URL wiring only: paths -> middlewares -> controller
+controllers/        # request handlers: validation + response shaping
+models/             # Sequelize models and associations
+middlewares/        # authenticate / authorize (JWT + admin check)
+utils/              # shared helpers (routeHelpers, authHelpers)
+config/ migrations/ seeders/ scripts/ test/
+```
+
 ## Environment
 
 Copy `.env.example` to `.env` and fill in your values. `JWT_SECRET` is required at startup for login and protected routes.
