@@ -7,6 +7,11 @@ const TASK_STATUSES = ["todo", "in_progress", "done", "cancelled"];
 const Task = sequelize.define(
   "Task",
   {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      allowNull: false,
+    },
     title: {
       type: DataTypes.STRING,
       allowNull: false,
