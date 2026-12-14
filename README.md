@@ -145,7 +145,7 @@ These live in `.env`. The values below come from `.env.example`.
 | `DB_USER` | Yes | — | `postgres` | Your PostgreSQL username |
 | `DB_PASSWORD` | Yes | — | `my-secret-password` | Your PostgreSQL password. Quote it if it contains `#` or spaces |
 | `DB_HOST` | Yes | — | `localhost` | `localhost` for a local database |
-| `DB_DIALECT` | Yes | — | `postgres` | Sequelize dialect. Keep `postgres` unless you intentionally changed database engines |
+| `DB_DIALECT` | No | `postgres` | `postgres` | Sequelize dialect. Keep `postgres` unless you intentionally changed database engines |
 | `DB_PORT` | No | `5432` | `5432` | PostgreSQL's default port |
 | `PORT` | No | `5000` | `5000` | Port the API listens on |
 | `JWT_SECRET` | Yes | — | a long random string | **The server refuses to start without it.** Used to sign login tokens |
@@ -306,7 +306,9 @@ schema auto-sync, since `alter: true` can make destructive changes without a rev
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `JWT_SECRET is not set -- cannot start server.` | `.env` missing or incomplete | Copy `.env.example` to `.env` and set `JWT_SECRET` |
+| `JWT_SECRET is not set -- cannot start server.` or `Missing required environment variables: ...` | `.env` is missing or incomplete | Copy `.env.example` to `.env` and fill in every value |
+| `Dialect needs to be explicitly supplied as of v4.0.0` | No `.env` file, or `DB_DIALECT` is missing/blank | Create `.env` from `.env.example`. On success this now falls back to `postgres`, but a missing `.env` still stops startup |
+| `.env` exists but the app still says variables are missing | Windows saved the file as `.env.txt` (Explorer hides known extensions) | Enable *View → File name extensions*, then rename it to exactly `.env` |
 | `There was an error connecting to the database` | PostgreSQL not running, wrong credentials, or database not created | Start PostgreSQL, re-check `DB_*` values in `.env`, and run Step 3 |
 | `ECONNREFUSED 127.0.0.1:5432` | PostgreSQL service is stopped or uses another port | Start the service, or set `DB_PORT` to the correct port |
 | `password authentication failed for user "postgres"` | `DB_PASSWORD` does not match your PostgreSQL password | Update `DB_PASSWORD` in `.env` |

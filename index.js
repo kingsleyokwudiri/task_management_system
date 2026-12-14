@@ -32,9 +32,18 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
+// Fails fast with a readable message instead of a Sequelize/Postgres internal
+// error when .env is missing or incomplete.
+const REQUIRED_ENV = ["DB_NAME", "DB_USER", "JWT_SECRET"];
+
 const startServer = async () => {
-  if (!process.env.JWT_SECRET) {
-    console.error("JWT_SECRET is not set -- cannot start server.");
+  const missingEnv = REQUIRED_ENV.filter((key) => !process.env[key]);
+
+  if (missingEnv.length) {
+    console.error(
+      `Missing required environment variables: ${missingEnv.join(", ")}. ` +
+        "Copy .env.example to .env and fill in your values.",
+    );
     process.exit(1);
   }
 
